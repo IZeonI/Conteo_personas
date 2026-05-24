@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+models/*
+!models/.gitkeep
+
+data/videos/*
+!data/videos/.gitkeep
+
+runs/*
+!runs/.gitkeep

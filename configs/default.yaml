@@ -1,0 +1,31 @@
+model:
+  path: models/ssd_resnet50_v1_fpn/frozen_inference_graph.pb
+  config: models/ssd_resnet50_v1_fpn/graph.pbtxt
+  framework: tensorflow
+  input_width: 640
+  input_height: 640
+  scale: 1.0
+  mean: [0.0, 0.0, 0.0]
+  swap_rb: true
+
+detection:
+  person_class_id: 1
+  confidence_threshold: 0.45
+  nms_threshold: 0.40
+  every_n_frames: 5
+  async_inference: true
+
+tracking:
+  max_disappeared: 20
+  max_distance: 80
+
+counting:
+  # Linea horizontal. Ajustar segun la perspectiva de la camara. Formato: [x1, y1, x2, y2]
+  line: [0, 500, 1180, 500]
+  max_occupancy: 30
+
+display:
+  show_window: true
+  draw_tracks: true
+  draw_line: true
+  window_name: Conteo de personas
